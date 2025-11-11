@@ -1,0 +1,39 @@
+{
+  "name": "@sora/server",
+  "version": "1.0.0",
+  "description": "Sora2视频生成系统后端服务",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "jest",
+    "test:prompt": "tsx test-prompt-generator.ts",
+    "test:prompt:auto": "tsx test-prompt-generator.ts --mode auto",
+    "test:prompt:guided": "tsx test-prompt-generator.ts --mode guided",
+    "db:migrate": "tsx src/scripts/migrate.ts",
+    "db:reset": "tsx src/scripts/reset.ts",
+    "db:test": "tsx src/scripts/test-connections.ts"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "pg": "^8.11.3",
+    "redis": "^4.6.8",
+    "multer": "^1.4.5-lts.1",
+    "uuid": "^9.0.0",
+    "zod": "^3.22.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.17",
+    "@types/cors": "^2.8.13",
+    "@types/multer": "^1.4.7",
+    "@types/node": "^20.5.0",
+    "@types/pg": "^8.10.2",
+    "@types/uuid": "^9.0.2",
+    "tsx": "^3.12.7",
+    "jest": "^29.6.4",
+    "@types/jest": "^29.5.4"
+  }
+}

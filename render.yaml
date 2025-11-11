@@ -1,0 +1,65 @@
+services:
+  # PostgreSQL Database
+  - type: pserv
+    name: sora-db
+    plan: free
+    databaseName: sora_db
+    databaseUser: sora_user
+
+  # Redis Cache  
+  - type: redis
+    name: sora-redis
+    plan: free
+    maxmemoryPolicy: allkeys-lru
+    ipAllowList: []
+
+  # Backend API
+  - type: web
+    name: sora-server
+    env: node
+    plan: free
+    region: singapore
+    buildCommand: cd packages/server && npm install && npm run build
+    startCommand: cd packages/server && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sora-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: sora-redis
+          type: redis
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: "*"
+
+  # Frontend Static Site
+  - type: web
+    name: sora-client
+    env: static
+    plan: free
+    region: singapore
+    buildCommand: cd packages/client && npm install && npm run build
+    staticPublishPath: packages/client/dist
+    pullRequestPreviewsEnabled: true
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://sora-server.onrender.com/api/*
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: VITE_API_BASE_URL
+        fromService:
+          name: sora-server
+          type: web
+          property: host
+        value: https://sora-server.onrender.com/api/v1

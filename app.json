@@ -1,0 +1,51 @@
+{
+  "name": "Sora Prompt Generator",
+  "description": "智能 Sora Prompt 生成器 - 分层填空式和自动生成两种模式",
+  "repository": "https://github.com/your-username/sora-prompt-generator",
+  "logo": "https://your-logo-url.com/logo.png",
+  "keywords": [
+    "sora",
+    "prompt",
+    "generator",
+    "ai",
+    "video"
+  ],
+  "success_url": "/",
+  "env": {
+    "NODE_ENV": {
+      "description": "Node environment",
+      "value": "production"
+    },
+    "DB_PASSWORD": {
+      "description": "PostgreSQL database password",
+      "generator": "secret"
+    },
+    "REDIS_PASSWORD": {
+      "description": "Redis password",
+      "generator": "secret"
+    },
+    "SESSION_SECRET": {
+      "description": "Session secret key",
+      "generator": "secret"
+    },
+    "CORS_ORIGIN": {
+      "description": "Allowed CORS origin (your frontend URL)",
+      "value": "*"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "addons": [
+    "heroku-postgresql:mini",
+    "heroku-redis:mini"
+  ],
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ]
+}

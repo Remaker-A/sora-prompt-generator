@@ -1,0 +1,35 @@
+# Koyeb 配置文件
+
+services:
+  - name: sora-server
+    type: web
+    instance_type: nano
+    regions:
+      - fra
+    env:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3001"
+    build:
+      context: packages/server
+      dockerfile: Dockerfile
+    routes:
+      - path: /api
+        port: 3001
+    health_check:
+      http:
+        path: /health
+        port: 3001
+    
+  - name: sora-client
+    type: web
+    instance_type: nano
+    regions:
+      - fra
+    build:
+      context: packages/client
+      dockerfile: Dockerfile
+    routes:
+      - path: /
+        port: 80

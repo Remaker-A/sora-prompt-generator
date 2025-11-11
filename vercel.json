@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "buildCommand": "cd packages/client && npm install && npm run build",
+  "outputDirectory": "packages/client/dist",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/prompt-builder",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "env": {
+    "VITE_API_URL": "",
+    "VITE_APP_NAME": "Sora Prompt Generator",
+    "VITE_STANDALONE_MODE": "true"
+  }
+}

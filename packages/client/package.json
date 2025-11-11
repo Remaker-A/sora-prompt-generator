@@ -1,0 +1,46 @@
+{
+  "name": "@sora/client",
+  "version": "1.0.0",
+  "description": "Sora2视频生成系统前端应用",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:check": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "@types/node": "^24.9.2",
+    "antd": "^5.27.6",
+    "axios": "^1.5.0",
+    "dayjs": "^1.11.10",
+    "framer-motion": "^12.23.24",
+    "lodash-es": "^4.17.21",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.15.0",
+    "react-window": "^1.8.10",
+    "sass": "^1.93.2",
+    "zustand": "^4.4.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/lodash-es": "^4.17.12",
+    "@types/react": "^18.2.20",
+    "@types/react-dom": "^18.2.7",
+    "@types/react-window": "^1.8.8",
+    "@vitejs/plugin-react": "^4.0.4",
+    "autoprefixer": "^10.4.15",
+    "jsdom": "^27.0.1",
+    "postcss": "^8.4.28",
+    "rollup-plugin-visualizer": "^5.12.0",
+    "tailwindcss": "^3.3.3",
+    "typescript": "^5.2.2",
+    "vite": "^4.4.9",
+    "vitest": "^0.34.3"
+  }
+}
